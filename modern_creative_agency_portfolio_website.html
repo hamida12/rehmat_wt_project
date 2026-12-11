@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStudio | Digital Craft & Interactive Design</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration for Dark Mode and Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        accent: {
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for subtle glassmorphism, scrollbars, and micro-interactions -->
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.7);
+        }
+
+        /* Glassmorphism utility */
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Animation delays for decorative hero blobs */
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        /* Portfolio card hover transition */
+        .portfolio-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, opacity 0.3s ease;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-primary-500 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300">
+                        Nova<span class="text-primary-600 dark:text-primary-400">Studio</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Home</a>
+                    <a href="#features" class="nav-link text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Capabilities</a>
+                    <a href="#portfolio" class="nav-link text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Portfolio</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Controls: Theme Toggle & CTA / Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <!-- Dark/Light Theme Toggle Button -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-3 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-amber-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <i id="theme-icon-sun" class="fa-solid fa-sun text-lg hidden"></i>
+                        <i id="theme-icon-moon" class="fa-solid fa-moon text-lg text-slate-700"></i>
+                    </button>
+
+                    <!-- Desktop CTA Button -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-md shadow-primary-600/25 hover:shadow-lg hover:shadow-primary-600/35 transition-all duration-200">
+                        Start a Project
+                    </a>
+
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" class="md:hidden p-3 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <i id="hamburger-icon" class="fa-solid fa-bars text-lg"></i>
+                        <i id="close-icon" class="fa-solid fa-xmark text-lg hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-slate-900/95 glass-nav border-b border-slate-200 dark:border-slate-800 shadow-xl">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors">Home</a>
+                <a href="#features" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors">Capabilities</a>
+                <a href="#portfolio" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors">Portfolio</a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors">Contact</a>
+                <div class="pt-2">
+                    <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-xl text-base font-semibold text-white bg-primary-600 hover:bg-primary-700 shadow-md transition-colors">
+                        Start a Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+            <!-- Animated Ambient Background Blobs -->
+            <div class="absolute top-20 -left-16 w-72 h-72 bg-primary-400/30 dark:bg-primary-600/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-70 animate-blob pointer-events-none"></div>
+            <div class="absolute top-32 -right-16 w-72 h-72 bg-accent-500/30 dark:bg-accent-500/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-70 animate-blob animation-delay-2000 pointer-events-none"></div>
+            <div class="absolute -bottom-16 left-1/3 w-72 h-72 bg-purple-400/30 dark:bg-purple-600/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-70 animate-blob animation-delay-4000 pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Status Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800/60 text-primary-700 dark:text-primary-300 text-xs sm:text-sm font-medium mb-8 shadow-sm">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary-600 dark:bg-primary-400"></span>
+                    </span>
+                    Available for Q1 & Q2 Digital Product Launches
+                </div>
+
+                <!-- Hero Headline -->
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.12] mb-6">
+                    We craft digital experiences that 
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-purple-600 to-accent-500 dark:from-primary-400 dark:via-purple-400 dark:to-accent-400">
+                        inspire & convert.
+                    </span>
+                </h1>
+
+                <!-- Hero Subtitle -->
+                <p class="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    NovaStudio blends high-precision engineering with thoughtful interface design to build fast, accessible, and unforgettable web applications.
+                </p>
+
+                <!-- Hero Call-To-Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-semibold text-white bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 rounded-2xl shadow-xl shadow-primary-600/25 hover:shadow-primary-600/40 transform hover:-translate-y-0.5 transition-all duration-200">
+                        <span>Explore Our Work</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-semibold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:shadow transition-all duration-200">
+                        <i class="fa-regular fa-paper-plane text-primary-600 dark:text-primary-400"></i>
+                        <span>Get in Touch</span>
+                    </a>
+                </div>
+
+                <!-- Key Metrics Bar -->
+                <div class="mt-16 pt-10 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">120+</div>
+                        <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">Projects Shipped</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">99.8%</div>
+                        <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">Uptime & Reliability</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">14</div>
+                        <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">Design Awards</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">4.9/5</div>
+                        <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURES / CAPABILITIES SECTION ==================== -->
+        <section id="features" class="py-20 lg:py-28 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">Why Choose NovaStudio</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">Engineered for speed, beauty, and scale</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
+                        Every pixel and line of code is crafted with intention—combining modern web standards with intuitive user journeys.
+                    </p>
+                </div>
+
+                <!-- 3-Column Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 dark:hover:border-primary-500/50 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Design Systems</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Scalable component libraries and cohesive visual tokens that ensure brand consistency across every screen size and platform.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-accent-500/50 dark:hover:border-accent-500/50 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Sub-Second Performance</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Optimized asset pipelines, clean semantic markup, and zero-bloat JavaScript deliver instant page loads and smooth 60fps animations.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-purple-500/50 dark:hover:border-purple-500/50 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Adaptive & Accessible</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Mobile-first responsive layouts paired with WCAG-compliant contrast, keyboard navigation, and screen-reader support out of the box.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PORTFOLIO SHOWCASE SECTION ==================== -->
+        <section id="portfolio" class="py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Interactive Filter Controls -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">Selected Works</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Featured Case Studies</h2>
+                    </div>
+
+                    <!-- Interactive Category Filter Pills -->
+                    <div id="portfolio-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Portfolio Categories">
+                        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold bg-primary-600 text-white shadow-sm transition-all">
+                            All Work
+                        </button>
+                        <button data-filter="web" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition-all">
+                            Web Apps
+                        </button>
+                        <button data-filter="mobile" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition-all">
+                            Mobile UI
+                        </button>
+                        <button data-filter="branding" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition-all">
+                            Brand Systems
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <article data-category="web" class="portfolio-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/4f46e5/ffffff?text=FinPulse+Analytics';" 
+                                 alt="FinPulse Analytics Dashboard" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-md">
+                                Web App
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">FinPulse Analytics</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                                    Real-time treasury and cash-flow forecasting platform built for modern SaaS finance teams with interactive data visualizations.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">React • Tailwind • D3</span>
+                                <button onclick="openProjectModal('FinPulse Analytics', 'Real-time treasury and cash-flow forecasting platform built for modern SaaS finance teams. Reduced reporting turnaround time by 68% across 40+ enterprise accounts.', 'Web App')" class="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article data-category="mobile" class="portfolio-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/06b6d4/ffffff?text=Veloce+Fitness+App';" 
+                                 alt="Veloce Fitness Mobile UI" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-md">
+                                Mobile UI
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Veloce Fitness Companion</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                                    Biometric workout tracker and adaptive coaching app featuring haptic feedback, offline sync, and dark-first outdoor mode.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">iOS • Android • Motion</span>
+                                <button onclick="openProjectModal('Veloce Fitness Companion', 'Biometric workout tracker and adaptive coaching app featuring haptic feedback and offline sync. Achieved a 4.9-star App Store rating within 60 days of launch.', 'Mobile UI')" class="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article data-category="branding" class="portfolio-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/7c3aed/ffffff?text=Aether+AI+Identity';" 
+                                 alt="Aether AI Brand System" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-md">
+                                Brand System
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Aether AI Visual Identity</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                                    Complete brand architecture, generative 3D iconography, and multi-theme web design system for an autonomous cloud platform.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Identity • Tokens • Web</span>
+                                <button onclick="openProjectModal('Aether AI Visual Identity', 'Complete brand architecture, generative 3D iconography, and multi-theme web design system that unified 12 product surfaces prior to Series B funding.', 'Brand System')" class="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article data-category="web" class="portfolio-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/0f172a/ffffff?text=Lumina+Commerce';" 
+                                 alt="Lumina Headless Commerce" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-md">
+                                Web App
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Lumina Headless Storefront</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                                    Ultra-fast architectural lighting e-commerce experience with instant room-mood previews and one-click checkout.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Commerce • Edge • UI</span>
+                                <button onclick="openProjectModal('Lumina Headless Storefront', 'Ultra-fast architectural lighting e-commerce storefront that lifted mobile checkout conversion by 34% and cut page load latency to 320ms.', 'Web App')" class="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article data-category="mobile" class="portfolio-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/10b981/ffffff?text=Nomad+Transit+Pass';" 
+                                 alt="Nomad Transit Wallet" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-md">
+                                Mobile UI
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Nomad Rail & Transit Pass</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                                    Cross-border European rail booking and live platform routing app engineered for stress-free commuter clarity.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">UX Research • Mobile</span>
+                                <button onclick="openProjectModal('Nomad Rail & Transit Pass', 'Cross-border European rail booking and live platform routing app used by over 250,000 monthly travelers.', 'Mobile UI')" class="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article data-category="branding" class="portfolio-card group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/f59e0b/ffffff?text=Kinetix+Robotics';" 
+                                 alt="Kinetix Robotics Brand & Web" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-md">
+                                Brand System
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Kinetix Robotics Telemetry</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                                    Industrial design language, custom technical typography, and operator console UI for autonomous warehouse fleets.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Typography • Console UI</span>
+                                <button onclick="openProjectModal('Kinetix Robotics Telemetry', 'Industrial design language and operator console UI that reduced fleet anomaly response times by 41%.', 'Brand System')" class="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1.5">
+                                    Case Study <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section id="contact" class="py-20 lg:py-28 bg-white dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left Column: Direct Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">Let's Collaborate</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                            Ready to build something extraordinary?
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+                            Tell us about your timeline, goals, and product vision. Our studio leads respond to every inquiry within one business day.
+                        </p>
+
+                        <!-- Contact Details Cards -->
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                <div class="w-11 h-11 rounded-xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Email Us</div>
+                                    <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">hello@novastudio.design</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                <div class="w-11 h-11 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Studio Hub</div>
+                                    <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">540 Howard St, Suite 400, San Francisco</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Validated Contact Form -->
+                    <div class="lg:col-span-7">
+                        <div class="p-6 sm:p-10 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
+                            <form id="contact-form" novalidate class="space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <!-- Full Name Input -->
+                                    <div>
+                                        <label for="name" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                                            Full Name <span class="text-rose-500">*</span>
+                                        </label>
+                                        <input type="text" id="name" name="name" placeholder="Alex Rivera" required
+                                            class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all">
+                                        <p id="error-name" class="hidden mt-1.5 text-xs font-medium text-rose-500 flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-exclamation"></i> <span>Please enter your full name (at least 2 characters).</span>
+                                        </p>
+                                    </div>
+
+                                    <!-- Email Address Input -->
+                                    <div>
+                                        <label for="email" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                                            Work Email <span class="text-rose-500">*</span>
+                                        </label>
+                                        <input type="email" id="email" name="email" placeholder="alex@company.com" required
+                                            class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all">
+                                        <p id="error-email" class="hidden mt-1.5 text-xs font-medium text-rose-500 flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-exclamation"></i> <span>Please enter a valid email address.</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Project Type Select -->
+                                <div>
+                                    <label for="subject" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                                        Project Focus
+                                    </label>
+                                    <select id="subject" name="subject"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all">
+                                        <option value="Web Application">Web Application & Engineering</option>
+                                        <option value="Design System">UI/UX & Design System</option>
+                                        <option value="Mobile App">Mobile App Experience</option>
+                                        <option value="Brand Identity">Brand Identity & Strategy</option>
+                                    </select>
+                                </div>
+
+                                <!-- Project Brief Textarea -->
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <label for="message" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                                            Project Details <span class="text-rose-500">*</span>
+                                        </label>
+                                        <span id="char-count" class="text-xs text-slate-400">0 / 500</span>
+                                    </div>
+                                    <textarea id="message" name="message" rows="4" maxlength="500" placeholder="Share a brief overview of your goals, scope, and ideal launch window..." required
+                                        class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all resize-none"></textarea>
+                                    <p id="error-message" class="hidden mt-1.5 text-xs font-medium text-rose-500 flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-exclamation"></i> <span>Please provide at least 15 characters describing your project.</span>
+                                    </p>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" id="submit-btn"
+                                    class="w-full py-4 px-6 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 shadow-lg shadow-primary-600/25 hover:shadow-primary-600/40 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-slate-900 transition-all duration-200 flex items-center justify-center gap-2">
+                                    <span>Send Message</span>
+                                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                                </button>
+
+                                <!-- Instant Submission Feedback Banner -->
+                                <div id="form-feedback" role="status" aria-live="polite" class="hidden p-4 rounded-2xl border transition-all"></div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="font-bold text-slate-900 dark:text-white">NovaStudio</span>
+                <span class="text-slate-400 text-sm ml-2">© 2026 All rights reserved.</span>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-4">
+                <a href="#home" aria-label="Twitter / X" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-900 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 text-slate-600 dark:text-slate-400 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+                <a href="#home" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-900 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 text-slate-600 dark:text-slate-400 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#home" aria-label="Dribbble" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-900 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 text-slate-600 dark:text-slate-400 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-dribbble"></i>
+                </a>
+                <a href="#home" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-900 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 text-slate-600 dark:text-slate-400 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CASE STUDY MODAL (CUSTOM MESSAGE BOX) ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between mb-4">
+                <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 dark:bg-primary-950 text-primary-700 dark:text-primary-300">
+                    Category
+                </span>
+                <button onclick="closeProjectModal()" aria-label="Close modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Project Title</h3>
+            <p id="modal-description" class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                Project details go here.
+            </p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    Close
+                </button>
+                <a href="#contact" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white shadow-md transition-colors">
+                    Request Similar Build
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ------------------------------------------------------------
+             * 1. DARK / LIGHT THEME TOGGLE (with localStorage persistence)
+             * ------------------------------------------------------------ */
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('theme-icon-sun');
+            const moonIcon = document.getElementById('theme-icon-moon');
+
+            function applyTheme(isDark) {
+                if (isDark) {
+                    htmlEl.classList.add('dark');
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                } else {
+                    htmlEl.classList.remove('dark');
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+            }
+
+            // Determine initial theme from localStorage or OS preference
+            const savedTheme = localStorage.getItem('novastudio-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const isCurrentlyDark = htmlEl.classList.contains('dark');
+                const nextThemeIsDark = !isCurrentlyDark;
+                applyTheme(nextThemeIsDark);
+                localStorage.setItem('novastudio-theme', nextThemeIsDark ? 'dark' : 'light');
+            });
+
+            /* ------------------------------------------------------------
+             * 2. STICKY GLASSMORPHISM NAVBAR & MOBILE MENU DRAWER
+             * ------------------------------------------------------------ */
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            // Update header styling on scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('bg-white/85', 'dark:bg-slate-950/85', 'glass-nav', 'border-slate-200/80', 'dark:border-slate-800/80', 'shadow-sm');
+                    navbar.classList.remove('border-transparent');
+                } else {
+                    navbar.classList.remove('bg-white/85', 'dark:bg-slate-950/85', 'glass-nav', 'border-slate-200/80', 'dark:border-slate-800/80', 'shadow-sm');
+                    navbar.classList.add('border-transparent');
+                }
+            });
+
+            function toggleMobileMenu(forceClose = false) {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                if (forceClose || isOpen) {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    hamburgerIcon.classList.add('hidden');
+                    closeIcon.classList.remove('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            /* ------------------------------------------------------------
+             * 3. INTERACTIVE PORTFOLIO CATEGORY FILTERING
+             * ------------------------------------------------------------ */
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button state
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-primary-600', 'text-white', 'shadow-sm');
+                        btn.classList.add('bg-slate-200/70', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    button.classList.add('bg-primary-600', 'text-white', 'shadow-sm');
+                    button.classList.remove('bg-slate-200/70', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+
+                    const selectedFilter = button.getAttribute('data-filter');
+
+                    portfolioCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+                            card.classList.remove('hidden');
+                            // Subtle fade-in animation
+                            card.style.opacity = '0';
+                            requestAnimationFrame(() => {
+                                card.style.opacity = '1';
+                            });
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            /* ------------------------------------------------------------
+             * 4. REAL-TIME CONTACT FORM VALIDATION & INSTANT FEEDBACK
+             * ------------------------------------------------------------ */
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            const charCount = document.getElementById('char-count');
+            const formFeedback = document.getElementById('form-feedback');
+
+            const errorName = document.getElementById('error-name');
+            const errorEmail = document.getElementById('error-email');
+            const errorMessage = document.getElementById('error-message');
+
+            // Live character counter for textarea
+            messageInput.addEventListener('input', () => {
+                charCount.textContent = `${messageInput.value.length} / 500`;
+                if (messageInput.value.trim().length >= 15) {
+                    setFieldState(messageInput, errorMessage, true);
+                }
+            });
+
+            // Helper to toggle visual validation states
+            function setFieldState(inputEl, errorEl, isValid) {
+                if (isValid) {
+                    inputEl.classList.remove('border-rose-500', 'focus:ring-rose-500');
+                    inputEl.classList.add('border-slate-300', 'dark:border-slate-700', 'focus:ring-primary-500');
+                    errorEl.classList.add('hidden');
+                } else {
+                    inputEl.classList.remove('border-slate-300', 'dark:border-slate-700', 'focus:ring-primary-500');
+                    inputEl.classList.add('border-rose-500', 'focus:ring-rose-500');
+                    errorEl.classList.remove('hidden');
+                }
+            }
+
+            // Live blur/input validation
+            nameInput.addEventListener('input', () => {
+                if (nameInput.value.trim().length >= 2) {
+                    setFieldState(nameInput, errorName, true);
+                }
+            });
+
+            emailInput.addEventListener('input', () => {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (emailRegex.test(emailInput.value.trim())) {
+                    setFieldState(emailInput, errorEmail, true);
+                }
+            });
+
+            // Handle Form Submission
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nameVal = nameInput.value.trim();
+                const emailVal = emailInput.value.trim();
+                const messageVal = messageInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                const isNameValid = nameVal.length >= 2;
+                const isEmailValid = emailRegex.test(emailVal);
+                const isMessageValid = messageVal.length >= 15;
+
+                setFieldState(nameInput, errorName, isNameValid);
+                setFieldState(emailInput, errorEmail, isEmailValid);
+                setFieldState(messageInput, errorMessage, isMessageValid);
+
+                if (!isNameValid || !isEmailValid || !isMessageValid) {
+                    formFeedback.className = 'p-4 rounded-2xl border bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm flex items-center gap-3';
+                    formFeedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-lg"></i><span>Please fix the highlighted fields above before sending.</span>';
+                    formFeedback.classList.remove('hidden');
+                    return;
+                }
+
+                // Simulate smooth submission & display instant confirmation
+                const submitBtn = document.getElementById('submit-btn');
+                const originalBtnHTML = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Sending Inquiry...</span>';
+
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHTML;
+
+                    formFeedback.className = 'p-4 rounded-2xl border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm flex items-start gap-3';
+                    formFeedback.innerHTML = `
+                        <i class="fa-solid fa-circle-check text-lg mt-0.5 text-emerald-600 dark:text-emerald-400"></i>
+                        <div>
+                            <p class="font-bold">Message received, ${nameVal}!</p>
+                            <p class="mt-0.5 opacity-90">We've sent a confirmation receipt to <strong>${emailVal}</strong> and will follow up within 24 hours.</p>
+                        </div>
+                    `;
+                    formFeedback.classList.remove('hidden');
+
+                    contactForm.reset();
+                    charCount.textContent = '0 / 500';
+                }, 650);
+            });
+        });
+
+        /* ------------------------------------------------------------
+         * 5. PORTFOLIO CASE STUDY MODAL CONTROLS
+         * ------------------------------------------------------------ */
+        const modal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-description');
+        const modalCat = document.getElementById('modal-category');
+
+        function openProjectModal(title, description, category) {
+            modalTitle.textContent = title;
+            modalDesc.textContent = description;
+            modalCat.textContent = category;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking backdrop or pressing Escape
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+    </script>
+</body>
+</html>
